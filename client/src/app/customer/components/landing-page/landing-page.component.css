@@ -1,0 +1,66 @@
+.landingPageMain{
+  width: 100%;
+  height: 90vh;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+}
+
+.phoneCards{  
+  animation: appear linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+
+.disabled-div {
+  pointer-events: none;
+  opacity: 0.5;
+  background-color: #f2f2f2;
+  color: #999;
+  cursor: not-allowed;
+}
+
+@keyframes load{
+  from{
+    opacity: 0;
+    scale: 0.5;
+  }
+  to{
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes appear{
+  from{
+    opacity: 0;
+    scale: 0.5;
+  }
+  to{
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.example-card {
+  max-width: 300px;
+  width: fit-content;
+  min-width: 250px;
+  background: #edf6f9;
+  border-radius: 20px;
+  border-width: 1px;
+  border-color: #335c67;
+  animation: load 0.3s linear;
+}
+
+.cardHeaderImage {
+  height: 40px;
+  width: 40px;
+}
+
+.h4 .h5 {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}

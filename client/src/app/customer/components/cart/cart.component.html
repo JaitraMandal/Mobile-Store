@@ -1,0 +1,35 @@
+<div class="cartMain">
+  <div class="cartItems" *ngIf="cartedPhones.length !== 0">
+    <div *ngFor="let cartedPhone of cartedPhones" class="phoneCards" style="margin: 5px;">
+      <mat-card class="example-card" appearance="outlined">
+        <mat-card-header>
+          <div mat-card-avatar><img class="cardHeaderImage" [src]="enumerateBrandName(cartedPhone.brandName)" alt="Brand Logo">
+          </div>
+          <mat-card-title>{{cartedPhone.brandName}}</mat-card-title>
+          <mat-card-subtitle>{{cartedPhone.model}}</mat-card-subtitle>
+        </mat-card-header>
+        <div class="bodyDiv">
+          <img mat-card-image class="mainImage" [src]="cartedPhone.imageSource" alt="Brand   ">
+          <mat-card-content style=" padding: 16px">       
+            <h5 style=" margin: 10px">Ram: {{cartedPhone.ram}}GB</h5>
+            <h5 style=" margin: 10px">Storage: {{cartedPhone.storage}}GB</h5>
+            <h5 style=" margin: 10px">Camera: {{cartedPhone.camera}}</h5>
+            <h4 style=" margin: 10px">Price: {{cartedPhone.price}}/-</h4>
+          </mat-card-content>
+        </div>
+        <mat-card-actions>
+          <!-- <button mat-button (click)="addOneMore(cartedPhone)">Add One More</button> -->
+          <button mat-button (click)="deleteFromCart(cartedPhone)">Delete From Cart</button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div> 
+  <div class="emptyCart" *ngIf="cartedPhones.length === 0">
+    <h1 *ngIf="emptyCartFlag">Oops! Your Cart Feels Too Light!!</h1>
+  </div>
+  <div class="checkOut" *ngIf="cartedPhones.length !== 0">
+    <app-checkout
+      [cartedPhones]="cartedPhones"
+    ></app-checkout>
+  </div>
+</div>

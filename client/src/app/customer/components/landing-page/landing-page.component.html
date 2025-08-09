@@ -1,0 +1,22 @@
+<div class="landingPageMain">
+  <div *ngFor="let phone of allPhones" class="phoneCards" style="margin: 5px;">
+    <mat-card class="example-card" appearance="outlined" [ngClass]="{'disabled-div': phone.inStock === 0}">
+      <mat-card-header>
+        <div mat-card-avatar><img  class="cardHeaderImage" [src]="enumerateBrandName(phone.brandName)" alt="Brand Logo"></div>
+        <mat-card-title>{{phone.brandName}}</mat-card-title>
+        <mat-card-subtitle>{{phone.model}}</mat-card-subtitle>
+      </mat-card-header>
+      <img mat-card-image [src]="phone.imageSource" alt="Brand   ">
+      <mat-card-content>
+        <h5>Ram: {{phone.ram}}GB</h5>
+        <h5>Storage: {{phone.storage}}GB</h5>
+        <h5>Camera: {{phone.camera}}</h5>
+        <h4>Price: {{phone.price}}/-</h4>      
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button (click)="addToCart(phone)">Add To Cart</button>
+        <button mat-button (click)="addToWishlist(phone)">Move To WishList</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

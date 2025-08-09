@@ -1,0 +1,8 @@
+<div class="footerMain">
+  <div class="footer">
+    <div class="footerElement" 
+      *ngFor="let footerElement of footerList"
+    >
+    <a [routerLink]="footerElement">{{footerElement}}</a>  
+    </div>
+  </div>

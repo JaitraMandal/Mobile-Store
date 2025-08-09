@@ -1,0 +1,22 @@
+a{
+  color: inherit;
+  text-decoration: none;
+}
+
+.footerMain{
+  width: 100%;
+  height: 100%;
+  background-color: #83c5be;
+  color: white;
+}
+
+.footer{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.footerElement{
+  padding: 10px;
+}
