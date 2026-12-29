@@ -4,6 +4,8 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 
+const {requireAuth} = require("./middlewares/authMiddleware")
+
 const authRouter = require('./routes/authRouter');
 const hostRouter = require('./routes/hostRouter');
 const phoneRouter = require('./routes/phoneRouter');
@@ -25,11 +27,11 @@ mongoose.connect(process.env.MONGO_URI).then(() => {
 });
 
 app.use("/Api/Auth", authRouter); 
-app.use('/Api/Host', hostRouter);
-app.use("/Api/Phones", phoneRouter); 
-app.use("/Api/Wishlist", wishlistRouter); 
-app.use("/Api/Framework", frameworkRouter); 
-app.use('/Api/Cart', cartRouter);
+app.use('/Api/Host', requireAuth, hostRouter);
+app.use("/Api/Phones", requireAuth, phoneRouter); 
+app.use("/Api/Wishlist", requireAuth, wishlistRouter); 
+app.use("/Api/Framework", requireAuth, frameworkRouter); 
+app.use('/Api/Cart', requireAuth, cartRouter);
 
 
 app.listen(PORT, () =>{
