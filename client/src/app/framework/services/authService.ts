@@ -60,6 +60,6 @@ export class AuthService {
     return this.http.post<any>(
       this.authApiUrl.concat('/RegisterUser'),
       submittedInfo
-    );
+    ).pipe(tap((res) => this.setSession(res)));;
   }
 }

@@ -35,6 +35,12 @@
   display: flex;
   align-items: center;
 }
+
+.mat-card-actions{
+  display: flex;
+  flex-direction: column;
+}
+
 .contactUsForm {
   padding: 10px;
   display: flex;

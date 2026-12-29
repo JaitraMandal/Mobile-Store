@@ -9,13 +9,13 @@
       </mat-card-header>
       <mat-card-content>
         <form class="contactUsForm" [formGroup]="loginInForm" (submit)="onClickSubmit()">
-          <label for="email">Enter your Email:</label>
+          <label for="email">Enter your Username:</label>
           <input type="text" id="email" formControlName="email">
           <br><br>
           <label for="password">Enter your Password:</label>
           <input type="password" id="password" formControlName="password">
           <br><br>
-          <button mat-flat-button type="submit" class="primary">Login!</button>
+          <button mat-flat-button type="submit" class="primary" [disabled]="checkDisable()">Login!</button>
         </form>
       </mat-card-content>
     </div>
@@ -32,13 +32,17 @@
           <label for="password">Enter your Password:</label>
           <input type="password" id="password" formControlName="password">
           <br><br>
-          <button mat-flat-button type="submit" class="primary">Join Us!</button>
+          <button mat-flat-button type="submit" class="primary" [disabled]="checkDisable()">Join Us!</button>
         </form>
       </mat-card-content>
     </div>
-    <mat-card-actions>
-      <button style="margin: 10px;" mat-raised-button (click)="signIn()">Sign In</button>
-      <button style="margin: 10px;" mat-raised-button (click)="signUp()">Sign Up</button>
+    <mat-card-actions class="mat-card-actions">
+      <div>
+        <h4 *ngIf="signInFlag">New here? Click to sign up:</h4>
+        <h4 *ngIf="!signInFlag">Have an account? Click to login:</h4>
+      </div>
+      <button style="margin: 10px;" mat-raised-button (click)="signIn()" *ngIf="!signInFlag">Sign In</button>     
+      <button style="margin: 10px;" mat-raised-button (click)="signUp()" *ngIf="signInFlag">Sign Up</button>
     </mat-card-actions>
     </mat-card>
 </div>

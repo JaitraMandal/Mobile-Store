@@ -1,27 +1,45 @@
 const User = require("../models/User");
 
-const fs = require("fs");
-
 const jwt = require('jsonwebtoken');
 
 const crypto = require('crypto');
 
+const bcrypt = require("bcryptjs");
+
 exports.RegisterUser = async (req, res) => {
   try{  
     const newEmail = req.body.email;
-    const newPassword = req.body.password;
+    const newPassword = req.body.password;    
     const checkIfUserExists = await User.find({ email: newEmail });
     if(checkIfUserExists.length != 0){
       res.status(201).json(false);  
     }
-    else{
+    else{      
+      const hashedPassword = await bcrypt.hash(newPassword, 8);
       const newUser = new User({
         email: newEmail,
-        password: newPassword,
+        password: hashedPassword,
       });
 
-      const savedItem = await newUser.save();
-      res.status(201).json(true);
+      const savedItem = await newUser.save();     
+
+      const privateKey = crypto.createPrivateKey({
+          key: Buffer.from(process.env.RSA_PRIVATE_KEY, 'base64'),
+          format: 'der',
+          type: 'pkcs8',
+        });
+
+        const jwtBearerToken = jwt.sign({}, privateKey, {
+            algorithm: 'RS256',
+            expiresIn: 7200,
+            subject: newEmail,           
+        });
+  
+        res.status(200).json({
+          idToken: jwtBearerToken, 
+          isAdminFlag: false,
+          expiresIn: 7200
+        });
     }
       
   }
@@ -42,12 +60,15 @@ exports.LoginUser = async (req, res) => {
       res.status(201).json(false);  
     }   
     else{
-      if(checkIfUserExists[0].password !== password){
+      const doesPasswordMatch = await bcrypt.compare(password, checkIfUserExists[0].password);
+
+      if(!doesPasswordMatch){
         res.status(201).json(false);  
       }
       else{
         let isAdminFlag = false;
-        if(checkIfUserExists[0].email === "admin" && checkIfUserExists[0].password === "admin")
+
+        if(checkIfUserExists[0].email === "admin" && await bcrypt.compare("admin", checkIfUserExists[0].password))
           isAdminFlag = true;
   
         const privateKey = crypto.createPrivateKey({

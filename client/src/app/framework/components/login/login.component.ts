@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit{
     if(this.loginInForm.value.email !== '' && this.loginInForm.value.password !== ''){
       if(this.signInFlag){
         this.authService.loginUser(this.loginInForm.value).subscribe((res: any) => {
-          if (res !== false){
+         if (res){
             this.router.navigate(['/Home']);      
           }
         });
@@ -45,7 +45,7 @@ export class LoginComponent implements OnInit{
       else{
         this.authService.registerUser(this.loginInForm.value).subscribe((res: any) => {
           if (res){
-            this.router.navigate(['/Login']);      
+            this.router.navigate(['/Home']);      
           }
         });
       }   
@@ -58,5 +58,9 @@ export class LoginComponent implements OnInit{
 
   signUp(){
     this.signInFlag = false;
+  }
+
+  public checkDisable(): boolean {
+    return this.loginInForm.value.email?.length == 0 || this.loginInForm.value.password?.length == 0;
   }
 }
