@@ -4,7 +4,7 @@ const fs = require("fs");
 
 const jwt = require('jsonwebtoken');
 
-const RSA_PRIVATE_KEY = fs.readFileSync(`C:/Users/jaitr/OneDrive/Desktop/Mobile Store/server/private.key`);
+const RSA_PRIVATE_KEY = process.env.RSA_PRIVATE_KEY;
 
 exports.GetLogin = async (req, res) => {
   try{   

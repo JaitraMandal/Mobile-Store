@@ -5,8 +5,8 @@ const transporter = nodemailer.createTransport({
   port: 465,
   secure: true, // use SSL
   auth: {
-    user: 'jaitramandal19@gmail.com',
-    pass: 'llyljyxhclhdmkow',
+    user: process.env.ADMIN_MAIL,
+    pass: process.env.ADMIN_PWD,
   }
 });
 
@@ -21,7 +21,7 @@ exports.SendMail = async (req, res) => {
 
     if(useremail.length !== 0){
       const mailOptions = {
-        from: 'jaitramandal19@gmail.com',
+        from: process.env.ADMIN_MAIL,
         to: useremail,
         subject: `Ticket number ${ticketnumber} has been successfully generated.`,
         text: `Hey ${firstName}! 

@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -17,7 +18,7 @@ app.use(cors());
 app.use(express.json());
 app.use(bodyParser.json());
 
-mongoose.connect("mongodb+srv://root:root@completecoding.w45lw.mongodb.net/phones?retryWrites=true&w=majority&appName=CompleteCoding").then(() => {
+mongoose.connect(process.env.MONGO_URI).then(() => {
   console.log("Connected to MongoDB");
 }).catch((error) => {
   console.error("MongoDB connection error:", error);
