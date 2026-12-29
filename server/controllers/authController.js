@@ -4,17 +4,7 @@ const fs = require("fs");
 
 const jwt = require('jsonwebtoken');
 
-const RSA_PRIVATE_KEY = process.env.RSA_PRIVATE_KEY;
-
-exports.GetLogin = async (req, res) => {
-  try{   
-    const allPhones = await Phone.find();    
-    res.json(allPhones);
-  }
-  catch (error){
-    res.status(500).json({ message: error.message});
-  }
-};
+const crypto = require('crypto');
 
 exports.RegisterUser = async (req, res) => {
   try{  
@@ -48,7 +38,7 @@ exports.LoginUser = async (req, res) => {
         
     const checkIfUserExists = await User.find({ email: email });
 
-    if(checkIfUserExists == null){
+    if(checkIfUserExists.length == 0){
       res.status(201).json(false);  
     }   
     else{
@@ -60,9 +50,15 @@ exports.LoginUser = async (req, res) => {
         if(checkIfUserExists[0].email === "admin" && checkIfUserExists[0].password === "admin")
           isAdminFlag = true;
   
-        const jwtBearerToken = jwt.sign({}, RSA_PRIVATE_KEY, {
+        const privateKey = crypto.createPrivateKey({
+          key: Buffer.from(process.env.RSA_PRIVATE_KEY, 'base64'),
+          format: 'der',
+          type: 'pkcs8',
+        });
+
+        const jwtBearerToken = jwt.sign({}, privateKey, {
             algorithm: 'RS256',
-            expiresIn: 120,
+            expiresIn: 7200,
             subject: email,           
         });
   

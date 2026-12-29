@@ -45,7 +45,7 @@ exports.DeletePhone = async (req, res) => {
   try{   
     const id =  req.query.id;
    
-    const phoneToDelete = await Phone.findByIdAndDeletee(id);
+    const phoneToDelete = await Phone.findByIdAndDelete(id);
 
     if(!phoneToDelete)
       res.status(404).json({ message: 'Phone not found!'});
